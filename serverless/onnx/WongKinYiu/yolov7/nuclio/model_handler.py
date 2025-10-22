@@ -27,7 +27,7 @@ class ModelHandler:
 
             self.is_inititated = True
         except Exception as e:
-            raise Exception(f"Cannot load model {model}: {e}")
+            raise Exception(f"无法加载模型 {model}: {e}")
 
     def letterbox(self, im, new_shape=(640, 640), color=(114, 114, 114), auto=True, scaleup=True, stride=32):
         # Resize and pad image while meeting stride-multiple constraints

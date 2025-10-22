@@ -671,7 +671,7 @@ class TaskExporter(_ExporterBase, _TaskBackupBase):
     def export_to(self, file: str | ZipFile, target_dir: str | None = None):
         if self._db_task.data.storage_method == StorageMethodChoice.FILE_SYSTEM and \
                 self._db_task.data.storage == StorageChoice.SHARE:
-            raise Exception('The task cannot be exported because it does not contain any raw data')
+            raise Exception('该任务无法导出，因为它不包含任何原始数据。')
 
         if isinstance(file, str):
             with ZipFile(file, 'w') as zf:

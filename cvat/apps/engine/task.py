@@ -270,7 +270,7 @@ def _validate_data(counter, manifest_files=None):
 
             if manifest_files and media_type not in ('video', 'image', 'zip', 'archive'):
                 raise Exception(
-                    'File with meta information can only be uploaded with video/images/archives'
+                    '包含元数据的文件仅可与视频/图像/归档文件一同上传'
                 )
 
     if unique_entries == 1 and multiple_entries > 0 or unique_entries > 1:
@@ -281,12 +281,12 @@ def _validate_data(counter, manifest_files=None):
             but {} found.'.format(unique_types, multiply_types, count))
 
     if unique_entries == 0 and multiple_entries == 0:
-        raise ValueError('No media data found')
+        raise ValueError('未找到媒体数据')
 
     task_modes = [MEDIA_TYPES[media_type]['mode'] for media_type, media_files in counter.items() if media_files]
 
     if not all(mode == task_modes[0] for mode in task_modes):
-        raise Exception('Could not combine different task modes for data')
+        raise Exception('无法将不同任务模式的数据合并')
 
     return counter, task_modes[0]
 
@@ -418,7 +418,7 @@ def _download_data(
         for url in urls:
             name = os.path.basename(urlrequest.url2pathname(urlparse.urlparse(url).path))
             if name in local_files:
-                raise Exception("filename collision: {}".format(name))
+                raise Exception("文件名冲突: {}".format(name))
             _validate_scheme(url)
             slogger.glob.info("Downloading: {}".format(url))
             update_status_callback('{} is being downloaded..'.format(url))
@@ -429,14 +429,14 @@ def _download_data(
                 with open(os.path.join(upload_dir, name), 'wb') as output_file:
                     shutil.copyfileobj(response.raw, output_file)
             else:
-                error_message = f"Failed to download {response.url}"
+                error_message = f"下载失败 {response.url}"
                 if url != response.url:
-                    error_message += f" (redirected from {url})"
+                    error_message += f" (重定向自 {url})"
 
                 if response.status_code == 407:
-                    error_message += "; likely attempt to access internal host"
+                    error_message += "; 很可能试图访问内部主机"
                 elif response.status_code:
-                    error_message += f"; HTTP error {response.status_code}"
+                    error_message += f"; HTTP 错误 {response.status_code}"
 
                 raise Exception(error_message)
 

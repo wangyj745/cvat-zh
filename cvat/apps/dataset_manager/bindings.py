@@ -159,7 +159,7 @@ class InstanceLabelData:
                     else:
                         raise ValueError("Unexpected attribute value")
             except Exception as e:
-                raise Exception("Failed to convert attribute '%s'='%s': %s" %
+                raise Exception("无法转换属性 '%s'='%s': %s" %
                     (self._get_label_name(label_id), value, e))
 
         elif self._soft_attribute_import:
@@ -1455,7 +1455,7 @@ class ProjectData(InstanceLabelData):
         try:
             task = self._db_tasks[task_id]
         except KeyError as ex:
-            raise Exception("There is no such task in the project") from ex
+            raise Exception("该项目中不存在此类任务") from ex
 
         task_data = TaskData(
             annotation_ir=self._annotation_irs[task_id],
@@ -2042,7 +2042,7 @@ def mangle_image_name(name: str, subset: str, names: defaultdict[tuple[str, str]
                     names[(subset, name)] += 1
                     return osp.extsep.join([new_image_name, ext])
                 i += 1
-    raise Exception('Cannot mangle image name')
+    raise Exception('无法修改图像名称')
 
 def get_defaulted_subset(subset: str, subsets: list[str]) -> str:
     if subset:
@@ -2056,7 +2056,7 @@ def get_defaulted_subset(subset: str, subsets: list[str]) -> str:
                 if f'{dm.DEFAULT_SUBSET_NAME}_{i}' not in subsets:
                     return f'{dm.DEFAULT_SUBSET_NAME}_{i}'
                 i += 1
-            raise Exception('Cannot find default name for subset')
+            raise Exception('无法找到子集的默认名称')
 
 
 class CvatToDmAnnotationConverter:
@@ -2197,7 +2197,7 @@ class CvatToDmAnnotationConverter:
             anno = dm.Skeleton(elements, label=dm_label,
                 attributes=dm_attr, group=dm_group, z_order=shape.z_order)
         else:
-            raise Exception("Unknown shape type '%s'" % shape.type)
+            raise Exception("未知形状类型 '%s'" % shape.type)
 
         results = []
 

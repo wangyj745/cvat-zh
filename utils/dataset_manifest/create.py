@@ -80,7 +80,7 @@ def main():
                         break
                     position += 1
                 else:
-                    raise Exception("Wrong positional argument")
+                    raise Exception("错误的位置参数")
                 assert position != 0, "Wrong pattern: there must be a common root"
                 data_dir = source.split(items[position])[0]
             except Exception as ex:

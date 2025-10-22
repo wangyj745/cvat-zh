@@ -50,44 +50,44 @@ interface Props {
 const componentShortcuts: Record<string, KeyMapItem> = {
     PASTE_SHAPE: {
         name: 'Paste shape',
-        description: 'Paste a shape from internal CVAT clipboard',
+        description: '从内部CVAT剪贴板粘贴形状',
         sequences: ['ctrl+v'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     SWITCH_DRAW_MODE_STANDARD_3D_CONTROLS: {
         name: 'Draw mode',
         description:
-            'Repeat the latest procedure of drawing with the same parameters',
+            '使用相同的参数重复最新的绘图操作',
         sequences: ['n'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_REDRAW_MODE_STANDARD_3D_CONTROLS: {
         name: 'Redraw shape',
-        description: 'Remove selected shape and redraw it from scratch',
+        description: '删除选定形状并重新绘制',
         sequences: ['shift+n'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_GROUP_MODE_STANDARD_3D_CONTROLS: {
         name: 'Group mode',
-        description: 'Activate or deactivate mode to grouping shapes',
+        description: '启用或禁用形状分组模式',
         sequences: ['g'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     RESET_GROUP_STANDARD_3D_CONTROLS: {
         name: 'Reset group',
-        description: 'Reset group for selected shapes (in group mode)',
+        description: '重置所选形状的组（在组模式下）',
         sequences: ['shift+g'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_MERGE_MODE_STANDARD_3D_CONTROLS: {
         name: 'Merge mode',
-        description: 'Activate or deactivate mode to merging shapes',
+        description: '启用或禁用合并形状模式',
         sequences: ['m'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_SPLIT_MODE_STANDARD_3D_CONTROLS: {
         name: 'Split mode',
-        description: 'Activate or deactivate mode to splitting shapes',
+        description: '启用或禁用形状分割模式',
         sequences: ['alt+m'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },

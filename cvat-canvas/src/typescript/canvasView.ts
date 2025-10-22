@@ -2142,7 +2142,7 @@ export class CanvasViewImpl implements CanvasView, Listener {
                 this.onMessage([{
                     type: 'text',
                     icon: 'info',
-                    content: 'Click masks you would like to join together. To unselect click selected mask one more time',
+                    content: '点击您想合并的掩码。要取消选择，请再次点击已选中的掩码。',
                 }], 'join');
 
                 this.groupHandler.group(data, {

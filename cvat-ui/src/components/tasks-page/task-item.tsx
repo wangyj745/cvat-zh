@@ -7,6 +7,11 @@ import React from 'react';
 import { RouteComponentProps } from 'react-router';
 import { withRouter } from 'react-router-dom';
 import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';        // 引入中文语言包
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+dayjs.extend(relativeTime);        // 启用相对时间插件
+dayjs.locale('zh-cn');
 import Text from 'antd/lib/typography/Text';
 import { Row, Col } from 'antd/lib/grid';
 import Button from 'antd/lib/button';
@@ -50,7 +55,7 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
         this.state = {
             importingState: taskInstance.size > 0 ? null : {
                 state: null,
-                message: 'Request current progress',
+                message: '请求当前进度',
                 progress: 0,
             },
         };
@@ -129,7 +134,7 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
         const { id } = taskInstance;
         const owner = taskInstance.owner ? taskInstance.owner.username : null;
         const updated = dayjs(taskInstance.updatedDate).fromNow();
-        const created = dayjs(taskInstance.createdDate).format('MMMM Do YYYY');
+        const created = dayjs(taskInstance.createdDate).format('YYYY年MM月DD日');
 
         return (
             <Col span={10} className='cvat-task-item-description'>
@@ -142,11 +147,11 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
                 <br />
                 {owner && (
                     <>
-                        <Text type='secondary'>{`Created ${owner ? `by ${owner}` : ''} on ${created}`}</Text>
+                        <Text type='secondary'>{`创建于 ${owner ? `被 ${owner}` : ''} 在 ${created}`}</Text>
                         <br />
                     </>
                 )}
-                <Text type='secondary'>{`Last updated ${updated}`}</Text>
+                <Text type='secondary'>{`最后更新 ${updated}`}</Text>
             </Col>
         );
     }
@@ -193,7 +198,7 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
                         <div>
                             { numOfCompleted > 0 && (
                                 <Text strong className='cvat-task-completed-progress'>
-                                    {`\u2022 ${numOfCompleted} done `}
+                                    {`\u2022 ${numOfCompleted} 完成 `}
                                 </Text>
                             )}
 
@@ -205,11 +210,11 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
 
                             { numOfAnnotation > 0 && (
                                 <Text strong className='cvat-task-annotation-progress'>
-                                    {`\u2022 ${numOfAnnotation} annotating `}
+                                    {`\u2022 ${numOfAnnotation} 标注进行中 `}
                                 </Text>
                             )}
                             <Text strong type='secondary'>
-                                {`\u2022 ${numOfJobs} total`}
+                                {`\u2022 ${numOfJobs} 总共`}
                             </Text>
                         </div>
                         <Progress
@@ -252,7 +257,7 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
                                 history.push(`/tasks/${id}`);
                             }}
                         >
-                            Open
+                            打开
                         </Button>
                     </Col>
                 </Row>
@@ -262,7 +267,7 @@ class TaskItemComponent extends React.PureComponent<TaskItemProps & RouteCompone
                             taskInstance={taskInstance}
                             triggerElement={(
                                 <div className='cvat-task-item-actions-button cvat-actions-menu-button'>
-                                    <Text className='cvat-text-color'>Actions</Text>
+                                    <Text className='cvat-text-color'>动作</Text>
                                     <MoreOutlined className='cvat-menu-icon' />
                                 </div>
                             )}

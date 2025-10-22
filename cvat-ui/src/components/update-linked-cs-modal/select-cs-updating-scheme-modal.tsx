@@ -42,10 +42,10 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
     }
 
     const capitalizedInstanceType = instanceType.charAt(0).toUpperCase() + instanceType.slice(1);
-    const alert = 'Data-linked storage will only be reset during the transfer and must be updated manually afterward';
+    const alert = '数据关联存储仅在传输过程中重置，之后必须手动更新。';
     const message = instances.length > 1 ?
-        'Some resources are linked to a cloud storage' :
-        `${capitalizedInstanceType} #${instances[0].id} is linked to a cloud storage`;
+        '某些资源关联到云存储' :
+        `${capitalizedInstanceType} #${instances[0].id} 关联到云存储`;
 
     return (
         <Modal
@@ -56,15 +56,13 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
                         title={(
                             <>
                                 <div>
-                                    <strong>Move & Detach</strong>
-                                    : Transfer and unlink from a cloud storage.
+                                    <strong>移动与分离</strong>
+                                    : 从云存储转移并解除关联
                                 </div>
                                 <div>
-                                    <strong>Move & Auto Match</strong>
-                                    : Transfer and attempt to auto-link with a similar cloud storage
-                                     in the target workspace. A similar cloud storage is defined
-                                     by comparing the whole cloud storage configuration except credentials
-                                     and owner.
+                                    <strong>移动与自动匹配</strong>
+                                    : 转移文件并尝试与目标工作区中相似的云存储自动关联。
+                                    相似性通过比较整个云存储配置（凭据和所有者除外）来判定
                                 </div>
                             </>
                         )}
@@ -78,7 +76,7 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
             open
             footer={[
                 <Button key='cancel' onClick={() => closeModal()}>
-                    Cancel
+                    取消
                 </Button>,
                 <Button
                     key='move_and_detach'
@@ -98,7 +96,7 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
                         onUpdate();
                     }}
                 >
-                    Move & detach
+                    移动并分离
                 </Button>,
                 // do not show option "move and auto match" when only data storage is linked
                 (
@@ -114,7 +112,7 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
                             onUpdate();
                         }}
                     >
-                        Move & Auto match
+                        移动与自动匹配
                     </Button>
                 ),
             ]}
@@ -134,7 +132,7 @@ function SelectCSUpdatingSchemeModal(): JSX.Element | null {
             }
 
             <p>
-                Please choose how you would like the transfer to be done.
+                请选择您希望如何进行转账。
             </p>
         </Modal>
     );

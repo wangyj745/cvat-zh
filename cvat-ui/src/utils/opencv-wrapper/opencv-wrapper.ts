@@ -322,7 +322,7 @@ export class OpenCVWrapper {
                     return new TrackerMImplementation(this.cv);
                 },
                 name: 'TrackerMIL',
-                description: 'Lightweight client-side algorithm, useful to track simple objects',
+                description: '轻量级客户端算法，适用于追踪简单对象',
                 kind: 'opencv_tracker_mil',
             },
         };

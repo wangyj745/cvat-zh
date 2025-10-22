@@ -58,7 +58,7 @@ function ProfileContent(): JSX.Element {
 
     return (
         <div className='cvat-profile-content'>
-            <Card title='Personal Information' className='cvat-profile-info-card'>
+            <Card title='个人信息' className='cvat-profile-info-card'>
                 <Form
                     form={form}
                     layout='vertical'
@@ -68,37 +68,37 @@ function ProfileContent(): JSX.Element {
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item
-                                label='First Name'
+                                label='名'
                                 name='firstName'
-                                rules={[{ required: true, message: 'Please input your first name!' }]}
+                                rules={[{ required: true, message: '请输入您的名字！' }]}
                             >
                                 <Input />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
                             <Form.Item
-                                label='Last Name'
+                                label='姓'
                                 name='lastName'
-                                rules={[{ required: true, message: 'Please input your last name!' }]}
+                                rules={[{ required: true, message: '请输入您的姓氏！' }]}
                             >
                                 <Input />
                             </Form.Item>
                         </Col>
                     </Row>
                     <Form.Item
-                        label='Email'
+                        label='邮箱'
                         name='email'
                         rules={[
-                            { required: true, message: 'Please input your email!' },
-                            { type: 'email', message: 'Please enter a valid email!' },
+                            { required: true, message: '请输入您的电子邮箱！' },
+                            { type: 'email', message: '请输入有效的电子邮箱！' },
                         ]}
                     >
                         <Input disabled />
                     </Form.Item>
                     <Form.Item
-                        label='Username'
+                        label='用户名'
                         name='username'
-                        rules={[{ required: true, message: 'Please input your username!' }]}
+                        rules={[{ required: true, message: '请输入您的用户名！' }]}
                     >
                         <Input disabled />
                     </Form.Item>
@@ -109,7 +109,7 @@ function ProfileContent(): JSX.Element {
                                 type='primary'
                                 htmlType='submit'
                             >
-                                Save changes
+                                保存修改
                             </Button>
                         </Row>
                     </Form.Item>

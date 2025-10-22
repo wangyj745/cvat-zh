@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import dayjs from 'dayjs';
+dayjs.locale('zh-cn');
 import { Row, Col } from 'antd/lib/grid';
 import Title from 'antd/lib/typography/Title';
 import Text from 'antd/lib/typography/Text';
@@ -48,9 +49,9 @@ export default function DetailsComponent(props: DetailsComponentProps): JSX.Elem
             <Row justify='space-between' className='cvat-project-description'>
                 <Col>
                     <Text type='secondary'>
-                        {`Project #${project.id} created`}
-                        {project.owner ? ` by ${project.owner.username}` : null}
-                        {` on ${dayjs(project.createdDate).format('MMMM Do YYYY')}`}
+                        {`项目 #${project.id}  被创建`}
+                        {project.owner ? ` 由 ${project.owner.username}` : null}
+                        {` 在 ${dayjs(project.createdDate).format('YYYY年MM月DD日')}`}
                     </Text>
                     <MdGuideControl instanceType='project' id={project.id} />
                     <BugTrackerEditor
@@ -62,7 +63,7 @@ export default function DetailsComponent(props: DetailsComponentProps): JSX.Elem
                     />
                 </Col>
                 <Col>
-                    <Text type='secondary'>Assigned to</Text>
+                    <Text type='secondary'>分配给</Text>
                     <UserSelector
                         value={project.assignee}
                         onSelect={(user) => {

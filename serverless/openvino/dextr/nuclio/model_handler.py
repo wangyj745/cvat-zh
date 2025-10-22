@@ -75,7 +75,7 @@ class ModelHandler:
         if contours.shape.count(1):
             contours = np.squeeze(contours)
         if contours.size < 3 * 2:
-            raise Exception('Less then three point have been detected. Can not build a polygon.')
+            raise Exception('检测到的点少于三个。无法构建多边形。')
 
         polygon = []
         for point in contours:

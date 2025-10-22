@@ -12,7 +12,7 @@ export const config: Partial<Config> = {
             jobPageFilterConfig.fields, ['state', 'stage', 'assignee', 'updatedDate', 'id', 'task_name', 'task_id'],
         ),
         type: {
-            label: 'Job Type',
+            label: '任务类型',
             type: 'select',
             operators: ['select_equals'],
             valueSources: ['value'],

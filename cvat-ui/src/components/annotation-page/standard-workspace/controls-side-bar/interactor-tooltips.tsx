@@ -26,20 +26,20 @@ function InteractorTooltips(props: Props): JSX.Element {
                 <>
                     <Paragraph>{desc}</Paragraph>
                     <Paragraph>
-                        <Text>You can prevent server requests holding</Text>
+                        <Text>您可以防止服务器请求阻塞</Text>
                         <Text strong>{' Ctrl '}</Text>
-                        <Text>key</Text>
+                        <Text>键</Text>
                     </Paragraph>
                     <Paragraph>
-                        <Text>Positive points can be added by left-clicking the image. </Text>
+                        <Text>可通过左键单击图像添加正向评价。 </Text>
                         {withNegativePoints ? (
-                            <Text>Negative points can be added by right-clicking the image. </Text>
+                            <Text>右键点击图片即可添加负分。 </Text>
                         ) : null}
                     </Paragraph>
                     {gif ? <Image className='cvat-interactor-tip-image' alt='Example gif' src={gif} /> : null}
                 </>
             ) : (
-                <Text>Select an interactor to see help message</Text>
+                <Text>选择一个交互对象以查看帮助信息</Text>
             )}
         </div>
     );

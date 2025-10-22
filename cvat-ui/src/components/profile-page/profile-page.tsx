@@ -34,12 +34,12 @@ function ProfilePageComponent(): JSX.Element {
         {
             key: 'profile',
             icon: <UserOutlined />,
-            label: 'Profile',
+            label: '个人资料',
         },
         ...(isPasswordChangeEnabled ? [{
             key: 'security',
             icon: <LockOutlined />,
-            label: 'Security',
+            label: '安全',
         }] : []),
     ];
 
@@ -83,7 +83,7 @@ function ProfilePageComponent(): JSX.Element {
                 >
                     <Row>
                         <Title level={1}>
-                            {`Welcome, ${user?.username}`}
+                            {`欢迎, ${user?.username}`}
                         </Title>
                     </Row>
                     <Row>

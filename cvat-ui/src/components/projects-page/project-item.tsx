@@ -5,6 +5,10 @@
 
 import React, { useCallback } from 'react';
 import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';        // 引入中文语言包
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);        // 启用相对时间插件
+
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router';
 import Text from 'antd/lib/typography/Text';
@@ -116,13 +120,13 @@ export default function ProjectItemComponent(props: Props): JSX.Element {
                                         {ownerName && (
                                             <>
                                                 <Text type='secondary'>
-                                            Created
-                                                    {ownerName ? ` by ${ownerName}` : ''}
+                                            创建于
+                                                    {ownerName ? ` 被 ${ownerName}` : ''}
                                                 </Text>
                                                 <br />
                                             </>
                                         )}
-                                        <Text type='secondary'>{`Last updated ${updated}`}</Text>
+                                        <Text type='secondary'>{`最后更新 ${updated}`}</Text>
                                     </div>
                                     <div>
                                         <ProjectActionsComponent

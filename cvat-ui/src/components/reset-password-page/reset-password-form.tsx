@@ -69,23 +69,23 @@ function ResetPasswordFormComponent({ fetching, onSubmit }: Props): JSX.Element 
                     rules={[
                         {
                             type: 'email',
-                            message: 'The input is not valid E-mail!',
+                            message: '输入的电子邮件地址无效!',
                         },
                         {
                             required: true,
-                            message: 'Please specify an email address',
+                            message: '请指定一个电子邮件地址',
                         },
                     ]}
                 >
                     <CVATSigningInput
                         autoComplete='email'
-                        placeholder='Email'
+                        placeholder='邮箱'
                         onReset={() => form.setFieldsValue({ email: '' })}
                     />
                 </Form.Item>
                 <Row>
                     <Col className='cvat-password-reset-tip'>
-                        <Text> We will send link to your email </Text>
+                        <Text> 我们将把链接发送到您的邮箱 </Text>
                     </Col>
                 </Row>
                 <Form.Item>
@@ -94,7 +94,7 @@ function ResetPasswordFormComponent({ fetching, onSubmit }: Props): JSX.Element 
                         loading={fetching}
                         htmlType='submit'
                     >
-                        Send
+                        发送
                     </Button>
                 </Form.Item>
             </Form>

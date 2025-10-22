@@ -32,14 +32,14 @@ function AnaylyticsPageHeader(props: Props): JSX.Element {
     return (
         <Row justify='space-between' align='middle'>
             <Col className='cvat-analytics-header'>
-                <Title level={4} className='cvat-text-color'>
-                    {'Analytics for '}
+                {/* <Title level={4} className='cvat-text-color'>
+                    {'分析 '}
                     <ResourceLink resource={resource} />
-                </Title>
+                </Title> */}
             </Col>
             <Col>
                 <DatePicker.RangePicker
-                    placeholder={['UTC start date', 'UTC end date']}
+                    placeholder={['开始时间', '结束时间']}
                     className='cvat-analytics-date-picker'
                     onChange={(value) => {
                         if (value) {
@@ -60,7 +60,7 @@ function AnaylyticsPageHeader(props: Props): JSX.Element {
                     icon={<DownloadOutlined />}
                     onClick={onExportEvents}
                 >
-                        Export events
+                        导出事件
                 </Button>
             </Col>
         </Row>

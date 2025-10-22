@@ -48,7 +48,7 @@ function AnnotationGuidePage(): JSX.Element {
                 setGuide(guideInstance);
             }).catch((error: unknown) => {
                 notification.error({
-                    message: `Could not receive guide for the ${instanceType} ${id}`,
+                    message: `无法接收指南 ${instanceType} ${id}`,
                     description: error instanceof Error ? error.message : '',
                 });
             }).finally(() => {
@@ -65,7 +65,7 @@ function AnnotationGuidePage(): JSX.Element {
                 setGuide(result);
             }).catch((error: unknown) => {
                 notification.error({
-                    message: 'Could not save guide on the server',
+                    message: '无法将指南保存到服务器',
                     description: error instanceof Error ? error.message : '',
                 });
             }).finally(() => {
@@ -112,7 +112,7 @@ function AnnotationGuidePage(): JSX.Element {
                         setValue(computeNewValue());
                     } catch (error: any) {
                         notification.error({
-                            message: 'Could not create a server asset',
+                            message: '无法创建服务器资源',
                             description: error.toString(),
                         });
                     } finally {
@@ -173,7 +173,7 @@ function AnnotationGuidePage(): JSX.Element {
                         disabled={fetching || !guide?.id}
                         onClick={() => submit(value)}
                     >
-                        Submit
+                        提交
                     </Button>
                 </Space>
             </Col>

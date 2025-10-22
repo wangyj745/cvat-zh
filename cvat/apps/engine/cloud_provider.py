@@ -473,7 +473,7 @@ class _HeaderFirstImageDownloader(HeaderFirstDownloader):
         except Image.UnidentifiedImageError as e:
             # PIL also can raise many OSErrors, but it's quite a broad class
             # for the general capturing here. The precise info will be available in the logs
-            raise Exception(f"Failed to read the image file '{key}'") from e
+            raise Exception(f"无法读取图像 '{key}'") from e
 
 
 class _HeaderFirstPcdDownloader(HeaderFirstDownloader):
@@ -491,9 +491,9 @@ class _HeaderFirstPcdDownloader(HeaderFirstDownloader):
         elif file_ext == ".pcd":
             parameters = pcd_parser.parse_pcd_header(file, verify_version=True)
             if not parameters.get("WIDTH") or not parameters.get("HEIGHT"):
-                raise InvalidPcdError("invalid scene size")
+                raise InvalidPcdError("无效场景尺寸")
         else:
-            raise InvalidPcdError(f"The '{file_ext}' file format is not supported")
+            raise InvalidPcdError(f"The '{file_ext}' 文件格式不支持")
 
         return True
 
@@ -501,7 +501,7 @@ class _HeaderFirstPcdDownloader(HeaderFirstDownloader):
         try:
             return super().download(key)
         except InvalidPcdError as e:
-            raise Exception(f"Failed to read point cloud file '{key}': {e}") from e
+            raise Exception(f"读取点云文件失败 '{key}': {e}") from e
 
 
 class HeaderFirstMediaDownloader:
@@ -585,7 +585,7 @@ class AWS_S3(_CloudStorage):
             )
             == 1
         ):
-            raise Exception("Insufficient data for authentication")
+            raise Exception("身份验证数据不足")
 
         kwargs = dict()
         for key, arg_v in zip(

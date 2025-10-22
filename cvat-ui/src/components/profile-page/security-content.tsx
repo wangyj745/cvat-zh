@@ -33,7 +33,7 @@ function SecurityContent(): JSX.Element {
     return (
         <div className='cvat-security-content'>
             <Card
-                title='Password'
+                title='密码'
                 className='cvat-security-password-card'
             >
                 {showForm ? <ChangePasswordForm onSubmit={onChangePassword} onCancel={onCancelForm} /> :
@@ -41,12 +41,12 @@ function SecurityContent(): JSX.Element {
                         <Row justify='space-between' align='middle'>
                             <Col>
                                 <Typography.Text type='secondary'>
-                                    Keep your account secure with a strong, unique password
+                                    使用强密码和唯一密码保障账户安全
                                 </Typography.Text>
                             </Col>
                             <Col>
                                 <Button className='cvat-security-password-change-button' onClick={onShowForm} type='primary'>
-                                    Change password
+                                    修改密码
                                 </Button>
                             </Col>
                         </Row>

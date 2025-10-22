@@ -20,12 +20,12 @@ export function JobStateSelector({ value, onSelect }: Readonly<JobStateSelectorP
             value={value}
             onChange={onSelect}
             onKeyDown={handleDropdownKeyDown}
-            placeholder='Select a state'
+            placeholder='选择一个状态'
         >
-            <Select.Option value={JobState.NEW}>{JobState.NEW}</Select.Option>
-            <Select.Option value={JobState.IN_PROGRESS}>{JobState.IN_PROGRESS}</Select.Option>
-            <Select.Option value={JobState.REJECTED}>{JobState.REJECTED}</Select.Option>
-            <Select.Option value={JobState.COMPLETED}>{JobState.COMPLETED}</Select.Option>
+            <Select.Option value={JobState.NEW}>新建</Select.Option>
+            <Select.Option value={JobState.IN_PROGRESS}>进行中</Select.Option>
+            <Select.Option value={JobState.REJECTED}>已拒绝</Select.Option>
+            <Select.Option value={JobState.COMPLETED}>完成</Select.Option>
         </Select>
     );
 }
@@ -43,16 +43,16 @@ export function JobStageSelector({ value, onSelect }: Readonly<JobStageSelectorP
             value={value}
             onChange={onSelect}
             onKeyDown={handleDropdownKeyDown}
-            placeholder='Select a stage'
+            placeholder='选择一个阶段'
         >
             <Select.Option value={JobStage.ANNOTATION}>
-                {JobStage.ANNOTATION}
+                标注
             </Select.Option>
             <Select.Option value={JobStage.VALIDATION}>
-                {JobStage.VALIDATION}
+                验证
             </Select.Option>
             <Select.Option value={JobStage.ACCEPTANCE}>
-                {JobStage.ACCEPTANCE}
+                接受
             </Select.Option>
         </Select>
     );

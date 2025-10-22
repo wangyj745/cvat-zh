@@ -105,7 +105,7 @@ export default function MultiTasksProgress(props: Props): JSX.Element {
                                 }}
                                 items={[{
                                     key: 'appearance',
-                                    label: <Text strong> Failed files </Text>,
+                                    label: <Text strong> 失败文件 </Text>,
                                     children: (
                                         <List
                                             size='small'
@@ -127,7 +127,7 @@ export default function MultiTasksProgress(props: Props): JSX.Element {
                                             disabled={!countFailed}
                                             onClick={onRetryFailedTasks}
                                         >
-                                            Retry failed tasks
+                                            重试失败任务
                                         </Button>
                                     </Col>
                                     {
@@ -138,7 +138,7 @@ export default function MultiTasksProgress(props: Props): JSX.Element {
                                                     disabled={!countCancelled}
                                                     onClick={onRetryCancelledTasks}
                                                 >
-                                                    Retry cancelled tasks
+                                                    重新尝试已取消的任务
                                                 </Button>
                                             </Col>
                                         ) : null
@@ -149,7 +149,7 @@ export default function MultiTasksProgress(props: Props): JSX.Element {
                                             type='primary'
                                             onClick={onOk}
                                         >
-                                            Ok
+                                            确定
                                         </Button>
                                     </Col>
                                 </>
@@ -160,7 +160,7 @@ export default function MultiTasksProgress(props: Props): JSX.Element {
                                         onClick={onCancel}
                                         disabled={!countPending}
                                     >
-                                        Cancel pending tasks
+                                         取消待办事项
                                     </Button>
                                 </Col>
                             )}

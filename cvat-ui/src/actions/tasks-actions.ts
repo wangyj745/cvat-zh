@@ -296,14 +296,14 @@ ThunkAction {
                     let helperMessage = '';
                     if (!message) {
                         if ([RQStatus.QUEUED, RQStatus.STARTED].includes(status)) {
-                            message = 'CVAT queued the task to import';
-                            helperMessage = 'You may close the window.';
+                            message = 'CVAT已将任务排入队列准备导入';
+                            helperMessage = '您可以关闭窗口。';
                         } else if (status === RQStatus.FAILED) {
-                            message = 'Images processing failed';
+                            message = '图像处理失败';
                         } else if (status === RQStatus.FINISHED) {
-                            message = 'Task creation finished';
+                            message = '任务创建完成';
                         } else {
-                            message = 'Unknown status received';
+                            message = '收到未知状态';
                         }
                     }
                     onProgress?.(`${message}${progress ? ` ${Math.floor(progress * 100)}%` : ''}. ${helperMessage}`);

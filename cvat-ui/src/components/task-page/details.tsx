@@ -6,7 +6,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import dayjs from 'dayjs';
-
+dayjs.locale('zh-cn');
 import { Row, Col } from 'antd/lib/grid';
 import Text from 'antd/lib/typography/Text';
 import Title from 'antd/lib/typography/Title';
@@ -130,7 +130,7 @@ class DetailsComponent extends React.PureComponent<Props, State> {
         const { consensusEnabled } = this.state;
         const owner = taskInstance.owner ? taskInstance.owner.username : null;
         const assignee = taskInstance.assignee ? taskInstance.assignee : null;
-        const created = dayjs(taskInstance.createdDate).format('MMMM Do YYYY');
+        const created = dayjs(taskInstance.createdDate).format('YYYY年MM月DD日');
         const assigneeSelect = (
             <UserSelector
                 value={assignee}
@@ -149,14 +149,14 @@ class DetailsComponent extends React.PureComponent<Props, State> {
                         {owner && (
                             <div>
                                 <Text type='secondary'>
-                                    {`Task #${taskInstance.id} Created by ${owner} on ${created}`}
+                                    {`任务 #${taskInstance.id} 被创建 ${owner} 在 ${created}`}
                                 </Text>
                             </div>
                         )}
                         {consensusEnabled && <CVATTag type={TagType.CONSENSUS} />}
                     </Col>
                     <Col>
-                        <Text type='secondary'>Assigned to</Text>
+                        <Text type='secondary'>分配给</Text>
                         {assigneeSelect}
                     </Col>
                 </Row>
@@ -196,7 +196,7 @@ class DetailsComponent extends React.PureComponent<Props, State> {
         return (
             <Row>
                 <Col span={24}>
-                    <Text className='cvat-text-color'>Subset:</Text>
+                    <Text className='cvat-text-color'>子集:</Text>
                 </Col>
                 <Col span={24}>
                     <ProjectSubsetField

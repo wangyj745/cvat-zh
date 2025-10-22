@@ -368,7 +368,7 @@ class CvatExtractor(DatasetBase):
     def _parse_meta(context):
         ev, el = next(context)
         if not (ev == "start" and el.tag == "annotations"):
-            raise Exception("Unexpected token ")
+            raise Exception("意外令牌 ")
 
         categories = {}
 
