@@ -65,6 +65,19 @@ function JobCardComponent(props: Readonly<Props>): JSX.Element {
 
     const cardClassName = `cvat-job-page-list-item${selected ? ' cvat-item-selected' : ''}`;
 
+    const stateMap: Record<string, string> = {
+        new: '新建',
+        'in progress': '进行中',
+        rejected: '已拒绝',
+        completed: '完成',
+    };
+
+    const stageMap: Record<string, string> = {
+        annotation: '标注',
+        validation: '校验',
+        acceptance: '接受',
+    };
+
     return (
         <JobActionsComponent
             jobInstance={job}
@@ -96,12 +109,14 @@ function JobCardComponent(props: Readonly<Props>): JSX.Element {
                     onClick={onClick}
                 >
                     <Descriptions column={1} size='small'>
-                        <Descriptions.Item label='Stage and state'>{`${job.stage} ${job.state}`}</Descriptions.Item>
-                        <Descriptions.Item label='Frames'>{job.stopFrame - job.startFrame + 1}</Descriptions.Item>
+                        <Descriptions.Item label='阶段与状态'>
+                        {`${stageMap[job.stage] || job.stage} ${stateMap[job.state] || job.state}`}
+                        </Descriptions.Item>
+                        <Descriptions.Item label='帧'>{job.stopFrame - job.startFrame + 1}</Descriptions.Item>
                         {job.assignee ? (
-                            <Descriptions.Item label='Assignee'>{job.assignee.username}</Descriptions.Item>
+                            <Descriptions.Item label='已分配'>{job.assignee.username}</Descriptions.Item>
                         ) : (
-                            <Descriptions.Item label='Assignee'> </Descriptions.Item>
+                            <Descriptions.Item label='分配'> </Descriptions.Item>
                         )}
                     </Descriptions>
                     <JobActionsComponent

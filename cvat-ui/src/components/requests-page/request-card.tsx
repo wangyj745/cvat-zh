@@ -52,13 +52,13 @@ function constructName(operation: Request['operation']): string | null {
     } = operation;
 
     if (target === 'project' && projectID) {
-        return `Project #${projectID}`;
+        return `项目 #${projectID}`;
     }
     if (target === 'task' && taskID) {
-        return `Task #${taskID}`;
+        return `作业 #${taskID}`;
     }
     if (target === 'job' && jobID) {
-        return `Job #${jobID}`;
+        return `任务 #${jobID}`;
     }
     return null;
 }
@@ -77,10 +77,10 @@ function constructTimestamps(request: Request): JSX.Element {
                 return (
                     <>
                         <Row>
-                            <Text type='secondary'>{`Started by ${request.owner.username} on ${started}`}</Text>
+                            <Text type='secondary'>{`开始于 ${request.owner.username} 在 ${started}`}</Text>
                         </Row>
                         <Row>
-                            <Text type='secondary'>{`Expires on ${expired}`}</Text>
+                            <Text type='secondary'>{`到期于 ${expired}`}</Text>
                         </Row>
                     </>
                 );
@@ -88,10 +88,10 @@ function constructTimestamps(request: Request): JSX.Element {
             return (
                 <>
                     <Row>
-                        <Text type='secondary'>{`Started by ${request.owner.username} on ${started}`}</Text>
+                        <Text type='secondary'>{`开始于 ${request.owner.username} 在 ${started}`}</Text>
                     </Row>
                     <Row>
-                        <Text type='secondary'>{`Finished on ${finished}`}</Text>
+                        <Text type='secondary'>{`结束于 ${finished}`}</Text>
                     </Row>
                 </>
             );
@@ -99,11 +99,11 @@ function constructTimestamps(request: Request): JSX.Element {
         case RQStatus.FAILED: {
             return (request.startedDate ? (
                 <Row>
-                    <Text type='secondary'>{`Started by ${request.owner.username} on ${started}`}</Text>
+                    <Text type='secondary'>{`开始于 ${request.owner.username} 由 ${started}`}</Text>
                 </Row>
             ) : (
                 <Row>
-                    <Text type='secondary'>{`Enqueued by ${request.owner.username} on ${created}`}</Text>
+                    <Text type='secondary'>{`加入队列 ${request.owner.username} 由 ${created}`}</Text>
                 </Row>
             ));
         }
@@ -111,10 +111,10 @@ function constructTimestamps(request: Request): JSX.Element {
             return (
                 <>
                     <Row>
-                        <Text type='secondary'>{`Enqueued by ${request.owner.username} on ${created}`}</Text>
+                        <Text type='secondary'>{`加入队列 ${request.owner.username} 由 ${created}`}</Text>
                     </Row>
                     <Row>
-                        <Text type='secondary'>{`Started on ${started}`}</Text>
+                        <Text type='secondary'>{`开始于 ${started}`}</Text>
                     </Row>
                 </>
             );
@@ -122,7 +122,7 @@ function constructTimestamps(request: Request): JSX.Element {
         default: {
             return (
                 <Row>
-                    <Text type='secondary'>{`Enqueued by ${request.owner.username} on ${created}`}</Text>
+                    <Text type='secondary'>{`加入队列 ${request.owner.username} 由 ${created}`}</Text>
                 </Row>
             );
         }
@@ -176,8 +176,7 @@ function RequestCard(props: Readonly<Props>): JSX.Element {
                             <Row style={{ paddingBottom: [RQStatus.FAILED].includes(request.status) ? '10px' : '0' }}>
                                 <Col className='cvat-requests-type' {...dimensions}>
                                     <Text>
-                                        {type.split(':').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
-                                        {' '}
+                                    请求
                                     </Text>
                                 </Col>
                                 {name && (
@@ -233,7 +232,7 @@ function RequestCard(props: Readonly<Props>): JSX.Element {
                                         operation?.lightweight ? (
                                             <Row>
                                                 <Col className='cvat-lightweight-label'>
-                                                    <Text type='secondary'>Lightweight backup</Text>
+                                                    <Text type='secondary'>轻量级备份</Text>
                                                 </Col>
                                             </Row>
                                         ) : null

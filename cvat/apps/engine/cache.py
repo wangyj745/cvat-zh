@@ -681,14 +681,14 @@ class MediaCache:
         def _validate_ri_path(path: str) -> str:
             if os.path.isabs(path):
                 if not path.startswith(data_upload_dir + os.sep):
-                    raise Exception("Invalid related image path")
+                    raise Exception("无效的相关图像路径")
 
                 path = os.path.relpath(path, data_upload_dir)
             else:
                 if not os.path.normpath(os.path.join(data_upload_dir, path)).startswith(
                     data_upload_dir + os.sep
                 ):
-                    raise Exception("Invalid related image path")
+                    raise Exception("无效的相关图像路径")
 
             return path
 
@@ -1073,7 +1073,7 @@ class MediaCache:
                     image.save(image_file, format="JPEG", quality=100, optimize=True)
                     image_file.seek(0)
                 except OSError as e:
-                    raise Exception('Failed to encode image to ".jpeg" format') from e
+                    raise Exception('无法将图像编码为 “.jpeg” 格式') from e
 
                 zip_file.writestr(f"{name}.jpg", image_file.getbuffer())
 

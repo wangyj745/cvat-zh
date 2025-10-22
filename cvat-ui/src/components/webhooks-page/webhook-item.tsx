@@ -5,6 +5,10 @@
 import './styles.scss';
 import React, { useCallback, useState } from 'react';
 import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';        // 引入中文语言包
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);        // 启用相对时间插件
+dayjs.locale('zh-cn');
 import { Col, Row } from 'antd/lib/grid';
 import Button from 'antd/lib/button';
 import Text from 'antd/lib/typography/Text';
@@ -31,18 +35,18 @@ interface WebhookStatus {
 function setUpWebhookStatus(status: number): WebhookStatus {
     if (status?.toString().startsWith('2')) {
         return {
-            message: `Last delivery was successful. Response: ${status}`,
+            message: `上次发送成功。响应: ${status}`,
             className: 'cvat-webhook-status-available',
         };
     }
     if (status?.toString().startsWith('5')) {
         return {
-            message: `Last delivery was not successful. Response: ${status}`,
+            message: `上次发送未成功。响应: ${status}`,
             className: 'cvat-webhook-status-failed',
         };
     }
     return {
-        message: status ? `Response: ${status}` : undefined,
+        message: status ? `响应: ${status}` : undefined,
         className: 'cvat-webhook-status-unavailable',
     };
 }
@@ -57,7 +61,7 @@ function WebhookItem(props: Readonly<WebhookItemProps>): JSX.Element | null {
     } = webhookInstance;
 
     const updated = dayjs(updatedDate).fromNow();
-    const created = dayjs(createdDate).format('MMMM Do YYYY');
+    const created = dayjs(createdDate).format('YYYY年MM月DD日');
     const username = owner ? owner.username : null;
 
     const { lastStatus } = webhookInstance;
@@ -118,11 +122,11 @@ function WebhookItem(props: Readonly<WebhookItemProps>): JSX.Element | null {
                         </Paragraph>
                         {username && (
                             <>
-                                <Text type='secondary'>{`Created by ${username} on ${created}`}</Text>
+                                <Text type='secondary'>{`创建于 ${username} 在 ${created}`}</Text>
                                 <br />
                             </>
                         )}
-                        <Text type='secondary'>{`Last updated ${updated}`}</Text>
+                        <Text type='secondary'>{`最后更新 ${updated}`}</Text>
                     </Col>
                     <Col span={6} offset={1}>
                         <Paragraph ellipsis={{
@@ -140,7 +144,7 @@ function WebhookItem(props: Readonly<WebhookItemProps>): JSX.Element | null {
                             rows: 3,
                         }}
                         >
-                            <Text type='secondary' className='cvat-webhook-info-text'>Events:</Text>
+                            <Text type='secondary' className='cvat-webhook-info-text'>事件:</Text>
                             {eventsList}
                         </Paragraph>
                     </Col>
@@ -156,7 +160,7 @@ function WebhookItem(props: Readonly<WebhookItemProps>): JSX.Element | null {
                                     ghost
                                     onClick={onPing}
                                 >
-                                    Ping
+                                    Ping测试
                                 </Button>
                             </Col>
                         </Row>
@@ -166,7 +170,7 @@ function WebhookItem(props: Readonly<WebhookItemProps>): JSX.Element | null {
                                     webhookInstance={webhookInstance}
                                     triggerElement={(
                                         <div className='cvat-webhooks-page-actions-button cvat-actions-menu-button'>
-                                            <Text className='cvat-text-color'>Actions</Text>
+                                            <Text className='cvat-text-color'>动作</Text>
                                             <MoreOutlined className='cvat-menu-icon' />
                                         </div>
                                     )}

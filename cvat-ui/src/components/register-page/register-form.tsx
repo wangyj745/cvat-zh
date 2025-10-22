@@ -142,11 +142,17 @@ function RegisterFormComponent(props: Props): JSX.Element {
                         <Form.Item
                             className='cvat-credentials-form-item'
                             name='firstName'
-                            rules={validationRules.firstName}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: '请填写名字',
+                                    pattern: patterns.validateName.pattern,
+                                },
+                            ]}
                         >
                             <CVATSigningInput
                                 id='firstName'
-                                placeholder='First name'
+                                placeholder='名字'
                                 autoComplete='given-name'
                                 onReset={() => form.setFieldsValue({ firstName: '' })}
                             />
@@ -156,11 +162,17 @@ function RegisterFormComponent(props: Props): JSX.Element {
                         <Form.Item
                             className='cvat-credentials-form-item'
                             name='lastName'
-                            rules={validationRules.lastName}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: '请填写姓氏',
+                                    pattern: patterns.validateName.pattern,
+                                },
+                            ]}
                         >
                             <CVATSigningInput
                                 id='lastName'
-                                placeholder='Last name'
+                                placeholder='姓氏'
                                 autoComplete='family-name'
                                 onReset={() => form.setFieldsValue({ lastName: '' })}
                             />
@@ -170,12 +182,21 @@ function RegisterFormComponent(props: Props): JSX.Element {
                 <Form.Item
                     className='cvat-credentials-form-item'
                     name='email'
-                    rules={validationRules.email}
+                    rules={[
+                        {
+                            type: 'email',
+                            message: '输入的电子邮件地址无效!',
+                        },
+                        {
+                            required: true,
+                            message: '请指定一个电子邮件地址',
+                        },
+                    ]}
                 >
                     <CVATSigningInput
                         id='email'
                         autoComplete='email'
-                        placeholder='Email'
+                        placeholder='邮箱'
                         disabled={!!predefinedEmail}
                         value={predefinedEmail}
                         onReset={() => form.setFieldsValue({ email: '', username: '' })}
@@ -191,11 +212,19 @@ function RegisterFormComponent(props: Props): JSX.Element {
                 <Form.Item
                     className='cvat-credentials-form-item'
                     name='username'
-                    rules={validationRules.userName}
+                    rules={[
+                        {
+                            required: true,
+                            message: '请指定用户名',
+                        },
+                        {
+                            validator: validateUsername,
+                        },
+                    ]}
                 >
                     <CVATSigningInput
                         id='username'
-                        placeholder='Username'
+                        placeholder='姓名'
                         autoComplete='username'
                         onReset={() => form.setFieldsValue({ username: '' })}
                         onChange={() => setUsernameEdited(true)}
@@ -207,14 +236,14 @@ function RegisterFormComponent(props: Props): JSX.Element {
                     rules={[
                         {
                             required: true,
-                            message: 'Please input your password!',
+                            message: '请输入密码!',
                         }, validatePassword,
                     ]}
                 >
                     <CVATSigningInput
                         type={CVATInputType.PASSWORD}
                         id='password1'
-                        placeholder='Password'
+                        placeholder='密码'
                         autoComplete='new-password'
                     />
                 </Form.Item>
@@ -228,7 +257,7 @@ function RegisterFormComponent(props: Props): JSX.Element {
                         rules={[
                             {
                                 required: true,
-                                message: 'You must accept to continue!',
+                                message: '您必须接受才能继续!',
                             }, validateAgreement(userAgreements),
                         ]}
                     >
@@ -251,7 +280,7 @@ function RegisterFormComponent(props: Props): JSX.Element {
                         loading={fetching}
                         disabled={fetching}
                     >
-                        Create account
+                        创建账号
                     </Button>
                 </Form.Item>
             </Form>

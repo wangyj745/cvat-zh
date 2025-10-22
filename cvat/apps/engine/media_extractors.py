@@ -311,7 +311,7 @@ class ImageListReader(IMediaReader):
         sorting_method: SortingMethod = SortingMethod.LEXICOGRAPHICAL,
     ):
         if not source_path:
-            raise Exception("No image found")
+            raise Exception('没有图片')
 
         if not stop:
             stop = len(source_path) - 1
@@ -466,7 +466,7 @@ class PdfReader(ImageListReader):
         extract_dir=None,
     ):
         if not source_path:
-            raise Exception("No PDF found")
+            raise Exception('没有PDF')
 
         self._pdf_source = source_path[0]
 
@@ -1134,7 +1134,7 @@ class Mpeg4ChunkWriter(IChunkWriter):
     ) -> Sequence[tuple[int, int]]:
         first_frame, images = self._peek_first_frame(images)
         if not first_frame:
-            raise Exception("no images to save")
+            raise Exception('没有图片可保存')
 
         input_w = first_frame[0].width
         input_h = first_frame[0].height
@@ -1184,7 +1184,7 @@ class Mpeg4CompressedChunkWriter(Mpeg4ChunkWriter):
     def save_as_chunk(self, images, chunk_path):
         first_frame, images = self._peek_first_frame(images)
         if not first_frame:
-            raise Exception("no images to save")
+            raise Exception('没有图片可保存')
 
         input_w = first_frame[0].width
         input_h = first_frame[0].height

@@ -9,19 +9,19 @@ __plugins = {}
 
 def add_plugin(name, function, order, exc_ok=False):
     if order not in ["before", "after"]:
-        raise Exception("Order may be 'before' or 'after' only. Got {}.".format(order))
+        raise Exception("顺序只能是“之前”或“之后”。 {}.".format(order))
 
     if not callable(function):
-        raise Exception("'function' argument should be a callable element")
+        raise Exception("'function' 参数应为可调用元素")
 
     if not isinstance(name, str):
-        raise Exception("'name' argument should be a string. Got {}.".format(type(name)))
+        raise Exception("'name'参数必须是字符串 {}.".format(type(name)))
 
     if name not in __plugins:
         __plugins[name] = {"before": [], "after": []}
 
     if function in __plugins[name][order]:
-        raise Exception("plugin has been attached already")
+        raise Exception("插件已附加")
 
     __plugins[name][order].append(function)
 

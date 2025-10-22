@@ -50,7 +50,7 @@ export function getCollection(session): AnnotationsCollection {
     }
 
     throw new InstanceNotInitializedError(
-        'Session has not been initialized yet. Call annotations.get() or annotations.clear({ reload: true }) before',
+        '会话尚未初始化。请先调用 annotations.get() 或 annotations.clear({ reload: true })。',
     );
 }
 
@@ -63,7 +63,7 @@ export function getSaver(session): AnnotationsSaver {
     }
 
     throw new InstanceNotInitializedError(
-        'Session has not been initialized yet. Call annotations.get() or annotations.clear({ reload: true }) before',
+        '会话尚未初始化。请先调用 annotations.get() 或 annotations.clear({ reload: true })。',
     );
 }
 
@@ -182,7 +182,7 @@ export async function exportDataset(
     name?: string,
 ): Promise<string | void> {
     if (!(instance instanceof Task || instance instanceof Project || instance instanceof Job)) {
-        throw new ArgumentError('A dataset can only be created from a job, task or project');
+        throw new ArgumentError('数据集只能从作业、任务或项目创建。');
     }
 
     let result = null;
@@ -219,13 +219,13 @@ export function importDataset(
     };
 
     if (!(instance instanceof Project || instance instanceof Task || instance instanceof Job)) {
-        throw new ArgumentError('Instance must be a Project || Task || Job instance');
+        throw new ArgumentError('实例必须是项目 || 任务 || 作业实例');
     }
     if (!(typeof updateStatusCallback === 'function')) {
-        throw new ArgumentError('Callback must be a function');
+        throw new ArgumentError('回调函数必须是函数');
     }
     if (!(typeof convMaskToPoly === 'boolean')) {
-        throw new ArgumentError('Option "convMaskToPoly" must be a boolean');
+        throw new ArgumentError('选项 “convMaskToPoly” 必须为布尔值');
     }
     const allowedFileExtensions = [
         '.zip', '.xml', '.json',
@@ -233,7 +233,7 @@ export function importDataset(
     const allowedFileExtensionsList = allowedFileExtensions.join(', ');
     if (typeof file === 'string' && !(allowedFileExtensions.some((ext) => file.toLowerCase().endsWith(ext)))) {
         throw new ArgumentError(
-            `File must be file instance with one of the following extensions: ${allowedFileExtensionsList}`,
+            `文件必须是具有以下扩展名之一: ${allowedFileExtensionsList}`,
         );
     }
     const allowedMimeTypes = [
@@ -243,7 +243,7 @@ export function importDataset(
     ];
     if (file instanceof File && !(allowedMimeTypes.includes(file.type))) {
         throw new ArgumentError(
-            `File must be file instance with one of the following extensions: ${allowedFileExtensionsList}`,
+            `文件必须是具有以下扩展名之一: ${allowedFileExtensionsList}`,
         );
     }
 

@@ -154,7 +154,7 @@ class EllipsesToMasks(dm.ItemTransform):
     @staticmethod
     def _convert_annotations(item: dm.DatasetItem) -> list[dm.Annotation]:
         if not isinstance(item.media, dm.Image):
-            raise Exception("Image info is required for this transform")
+            raise Exception("此转换需要图像信息")
 
         img_h, img_w = item.media_as(dm.Image).size
 

@@ -39,11 +39,11 @@ export default function BulkProgress(): JSX.Element | null {
             <>
                 {remainingItemsCount > 0 ? (
                     <>
-                        Some items failed to process. You can retry the operation for the remaining
-                        {` ${remainingItemsCount} items.`}
+                        部分项目处理失败。您可以对剩余项目重试操作。
+                        {` ${remainingItemsCount} 项.`}
                     </>
                 ) : (
-                    'An error occurred during the bulk operation.'
+                    '批量操作过程中发生错误。'
                 )}
                 {remainingItemsCount > 0 && (
                     <>
@@ -56,7 +56,7 @@ export default function BulkProgress(): JSX.Element | null {
                                 handleRetry();
                             }}
                         >
-                            Retry
+                            重试
                         </Button>
                     </>
                 )}
@@ -87,7 +87,7 @@ export default function BulkProgress(): JSX.Element | null {
                 onClick={() => dispatch(bulkActions.cancelBulkAction())}
                 type='primary'
             >
-                Cancel
+                取消
             </Button>
         </div>
     );

@@ -55,8 +55,8 @@ export default function DeployedModelItem(props: Readonly<Props>): JSX.Element {
 
     const created = dayjs(model.createdDate).fromNow();
     const modelDescription = !systemModel ?
-        <Text type='secondary'>{`Added ${created}`}</Text> :
-        <Text type='secondary'>System model</Text>;
+        <Text type='secondary'>{`新增 ${created}`}</Text> :
+        <Text type='secondary'>系统模型</Text>;
 
     const topBarItems: [JSX.Element, number][] = [];
 
@@ -107,7 +107,7 @@ export default function DeployedModelItem(props: Readonly<Props>): JSX.Element {
                     model.labels?.length ? (
                         <>
                             <div className='cvat-model-info-container'>
-                                <Text className='cvat-model-info-modal-labels-title'>Labels:</Text>
+                                <Text className='cvat-model-info-modal-labels-title'>标记:</Text>
                             </div>
                             <div className='cvat-model-info-container cvat-model-info-modal-labels-list'>
                                 {model.labels.map((label) => <Tag key={label.name}>{label.name}</Tag>)}
@@ -120,10 +120,10 @@ export default function DeployedModelItem(props: Readonly<Props>): JSX.Element {
                     <Col span={15}>
                         <Row>
                             <Col span={8}>
-                                <Text strong>Provider</Text>
+                                <Text strong>供应商</Text>
                             </Col>
                             <Col>
-                                <Text strong>Type</Text>
+                                <Text strong>类别</Text>
                             </Col>
                         </Row>
                         <Row>
@@ -139,7 +139,7 @@ export default function DeployedModelItem(props: Readonly<Props>): JSX.Element {
                         <Col>
                             <Row>
                                 <Col>
-                                    <Text strong>Owner</Text>
+                                    <Text strong>所有者</Text>
                                 </Col>
                             </Row>
                             <Row>
@@ -183,7 +183,7 @@ export default function DeployedModelItem(props: Readonly<Props>): JSX.Element {
                                     <Row onClick={onOpenModel} className='cvat-models-item-text-description'>
                                         {model.owner && (
                                             <>
-                                                <Text type='secondary'>{`Created by ${model.owner}`}</Text>
+                                                <Text type='secondary'>{`被创建 ${model.owner}`}</Text>
                                                 <br />
                                             </>
                                         )}

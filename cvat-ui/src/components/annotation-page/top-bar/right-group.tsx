@@ -30,6 +30,15 @@ interface Props {
     initialOpenGuide: boolean;
 }
 
+const WorkspaceNameMap: Record<Workspace, string> = {
+    [Workspace.STANDARD3D]: '3D 标注',
+    [Workspace.STANDARD]: '标准标注',
+    [Workspace.ATTRIBUTES]: '属性标注',
+    [Workspace.SINGLE_SHAPE]: '单一形状',
+    [Workspace.TAGS]: '标签标注',
+    [Workspace.REVIEW]: '审核模式',
+};
+
 function RightGroup(props: Props): JSX.Element {
     const {
         showStatistics,
@@ -65,7 +74,7 @@ function RightGroup(props: Props): JSX.Element {
             }
         }).catch((error: unknown) => {
             notification.error({
-                message: 'Could not receive annotation guide',
+                message: '无法接收标注指南',
                 description: error instanceof Error ? error.message : console.error('error'),
             });
         });
@@ -119,27 +128,27 @@ function RightGroup(props: Props): JSX.Element {
                 }}
             >
                 <Icon component={FullscreenIcon} />
-                Fullscreen
+                全屏
             </Button>
-            { jobInstance.guideId !== null && (
+            {/* { jobInstance.guideId !== null && (
                 <Button
                     type='link'
                     className='cvat-annotation-header-guide-button cvat-annotation-header-button'
                     onClick={openGuide}
                 >
                     <Icon component={GuideIcon} />
-                    Guide
+                    指南
                 </Button>
-            )}
+            )} */}
             <Button
                 type='link'
                 className='cvat-annotation-header-info-button cvat-annotation-header-button'
                 onClick={showStatistics}
             >
                 <InfoCircleOutlined />
-                Info
+                信息
             </Button>
-            <Button
+            {/* <Button
                 type='link'
                 className={`cvat-annotation-header-filters-button cvat-annotation-header-button ${filters ?
                     'filters-armed' : ''
@@ -147,8 +156,8 @@ function RightGroup(props: Props): JSX.Element {
                 onClick={showFilters}
             >
                 <Icon component={FilterIcon} />
-                Filters
-            </Button>
+                过滤器
+            </Button> */}
             <div>
                 <Select
                     popupClassName='cvat-workspace-selector-dropdown'
@@ -163,14 +172,14 @@ function RightGroup(props: Props): JSX.Element {
                             }
                             return (
                                 <Select.Option disabled={ws !== Workspace.STANDARD3D} key={ws} value={ws}>
-                                    {ws}
+                                    {WorkspaceNameMap[ws]}
                                 </Select.Option>
                             );
                         }
                         if (ws !== Workspace.STANDARD3D) {
                             return (
                                 <Select.Option key={ws} value={ws}>
-                                    {ws}
+                                    {WorkspaceNameMap[ws]}
                                 </Select.Option>
                             );
                         }

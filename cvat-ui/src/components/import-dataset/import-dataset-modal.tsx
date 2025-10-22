@@ -351,8 +351,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
 
     useEffect(() => {
         dispatch(reducerActions.setHelpMessage(
-            `Import from ${(defaultStorageLocation) ? defaultStorageLocation.split('_')[0] : 'local'} ` +
-            `storage ${(defaultStorageCloudId) ? `№${defaultStorageCloudId}` : ''}`,
+            `从 ${(defaultStorageLocation) ? defaultStorageLocation.split('_')[0] : 'local'} 导入 ` +
+            `存储 ${(defaultStorageCloudId) ? `№${defaultStorageCloudId}` : ''}`,
         ));
     }, [defaultStorageLocation, defaultStorageCloudId]);
 
@@ -365,7 +365,7 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                 return e?.fileList[0];
             }}
             name='dragger'
-            rules={[{ required: true, message: 'The file is required' }]}
+            rules={[{ required: true, message: '该文件是必需的' }]}
         >
             <Upload.Dragger
                 listType='text'
@@ -373,14 +373,14 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                 accept='.zip,.json,.xml'
                 beforeUpload={(_file: RcFile): boolean => {
                     if (!selectedLoader) {
-                        message.warning('Please select a format first', 3);
+                        message.warning('请先选择格式', 3);
                     } else if (isDataset() && !['application/zip', 'application/x-zip-compressed'].includes(_file.type)) {
-                        message.error('Only ZIP archive is supported for import a dataset');
+                        message.error('仅支持使用ZIP压缩包导入数据集');
                     } else if (isAnnotation() &&
                                 !selectedLoader.format.toLowerCase().split(', ').includes(_file.name.split('.')[_file.name.split('.').length - 1])) {
                         message.error(
-                            `For ${selectedLoader.name} format only files with ` +
-                                `${selectedLoader.format.toLowerCase()} extension can be used`,
+                            `仅限于 ${selectedLoader.name} 格式，且文件扩展名为  ` +
+                                `${selectedLoader.format.toLowerCase()} 的文件才可使用`,
                         );
                     } else {
                         dispatch(reducerActions.setFile(_file));
@@ -394,14 +394,14 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                 <p className='ant-upload-drag-icon'>
                     <InboxOutlined />
                 </p>
-                <p className='ant-upload-text'>Click or drag file to this area</p>
+                <p className='ant-upload-text'>点击或拖拽文件至此区域</p>
             </Upload.Dragger>
         </Form.Item>
     );
 
     const validateFileName = (_: RuleObject, value: string): Promise<void> => {
         if (!selectedLoader) {
-            message.warning('Please select a format first', 3);
+            message.warning('请先选择格式', 3);
             return Promise.reject();
         }
         if (value) {
@@ -410,14 +410,14 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                 const allowedExtensions = selectedLoader.format.toLowerCase().split(', ');
                 if (!allowedExtensions.includes(extension)) {
                     return Promise.reject(new Error(
-                        `For ${selectedLoader.name} format only files with ` +
-                        `${selectedLoader.format.toLowerCase()} extension can be used`,
+                        `仅限于 ${selectedLoader.name} 格式，且文件扩展名为 ` +
+                        `${selectedLoader.format.toLowerCase()} 的文件才可使用`,
                     ));
                 }
             }
             if (isDataset()) {
                 if (extension !== 'zip') {
-                    return Promise.reject(new Error('Only ZIP archive is supported for import a dataset'));
+                    return Promise.reject(new Error('仅支持使用ZIP压缩包导入数据集'));
                 }
             }
         }
@@ -427,15 +427,15 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
 
     const renderCustomName = (): JSX.Element => (
         <Form.Item
-            label={<Text strong>File name</Text>}
+            label={<Text strong>文件名</Text>}
             name='fileName'
             hasFeedback
             dependencies={['selectedFormat']}
-            rules={[{ validator: validateFileName }, { required: true, message: 'Please, specify a name' }]}
+            rules={[{ validator: validateFileName }, { required: true, message: '请指定一个名称' }]}
             required
         >
             <Input
-                placeholder='Dataset file name'
+                placeholder='数据集文件名'
                 className='cvat-modal-import-filename-input'
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     dispatch(reducerActions.setFileName(e.target.value || ''));
@@ -465,10 +465,10 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                     uploadParams.convMaskToPoly,
                 ));
             const resToPrint = uploadParams.resource.charAt(0).toUpperCase() + uploadParams.resource.slice(1);
-            const description = `${resToPrint} import was started for ${instanceType}.` +
-            ' You can check progress [here](/requests).';
+            const description = `${resToPrint} 导入已启动 ${instanceType}.` +
+            ' 您可以查看进度 [here](/requests).';
             Notification.info({
-                message: `${resToPrint} import started`,
+                message: `${resToPrint} 导入已启动`,
                 description: (
                     <CVATMarkdown history={history}>{description}</CVATMarkdown>
                 ),
@@ -479,8 +479,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
 
     const confirmUpload = (): void => {
         confirm({
-            title: 'Current annotation will be lost',
-            content: `You are going to upload new annotations to ${instanceType}. Continue?`,
+            title: '当前标注信息将丢失',
+            content: `您即将上传新的注释至 ${instanceType}. 继续?`,
             className: `cvat-modal-content-load-${instanceType.split(' ')[0]}-annotation`,
             onOk: () => {
                 onUpload();
@@ -489,7 +489,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                 type: 'primary',
                 danger: true,
             },
-            okText: 'Update',
+            okText: '更新',
+            cancelText: '取消',
         });
     };
 
@@ -512,18 +513,21 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
 
     return (
         <Modal
+            okType='primary'
+            okText='是'
+            cancelText='取消'
             title={(
                 <>
                     <Text strong>
-                        {`Import ${resource} to ${instanceType}`}
+                        {`导入 ${resource} 到 ${instanceType}`}
                     </Text>
                     {
                         instance instanceof core.classes.Project && (
                             <CVATTooltip
                                 title={
                                     instance && !instance.labels.length ?
-                                        'Labels will be imported from dataset' :
-                                        'Labels from project will be used'
+                                        '标签将从数据集导入' :
+                                        '项目中的标签将被使用'
                                 }
                             >
                                 <QuestionCircleOutlined className='cvat-modal-import-header-question-icon' />
@@ -531,7 +535,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                         )
                     }
                 </>
-            )}
+            )
+        }
             open={!!instance}
             onCancel={closeModal}
             onOk={() => form.submit()}
@@ -550,12 +555,12 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
             >
                 <Form.Item
                     name='selectedFormat'
-                    label='Import format'
-                    rules={[{ required: true, message: 'Format must be selected' }]}
+                    label='导入格式'
+                    rules={[{ required: true, message: '必须选择格式' }]}
                     hasFeedback
                 >
                     <Select
-                        placeholder={`Select ${resource} format`}
+                        placeholder={`选择 ${resource} 格式`}
                         className='cvat-modal-import-select'
                         virtual={false}
                         onChange={(format: string) => {
@@ -600,8 +605,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                             }}
                         />
                     </Form.Item>
-                    <Text strong>Convert masks to polygons</Text>
-                    <CVATTooltip title='The option is relevant for formats that work with masks only'>
+                    <Text strong>掩码转成多边形</Text>
+                    <CVATTooltip title='该选项适用于仅支掩码格式的文件类型。'>
                         <QuestionCircleOutlined />
                     </CVATTooltip>
                 </Space>
@@ -617,8 +622,8 @@ function ImportDatasetModal(props: StateToProps): JSX.Element {
                             }}
                         />
                     </Form.Item>
-                    <Text strong>Use default settings</Text>
-                    <CVATTooltip title={helpMessage}>
+                    <Text strong>使用默认设置</Text>
+                    <CVATTooltip title='从本地导入'>
                         <QuestionCircleOutlined />
                     </CVATTooltip>
                 </Space>

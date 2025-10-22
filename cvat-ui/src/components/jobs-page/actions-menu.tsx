@@ -79,8 +79,8 @@ function JobActionsComponent(
     const onMergeConsensusJob = useCallback(() => {
         if (consensusJobsPresent && jobInstance.parentJobId === null) {
             Modal.confirm({
-                title: 'The consensus job will be merged',
-                content: 'Existing annotations in the parent job will be updated. Continue?',
+                title: '该一致性任务将被合并',
+                content: '父作业中的现有注释将被更新。继续?',
                 className: 'cvat-modal-confirm-consensus-merge-job',
                 onOk: () => {
                     dispatch(mergeConsensusJobsAsync(jobInstance));
@@ -89,7 +89,8 @@ function JobActionsComponent(
                     type: 'primary',
                     danger: true,
                 },
-                okText: 'Merge',
+                okText: '合并',
+                cancelText: '取消',
             });
         }
     }, [consensusJobsPresent, jobInstance]);
@@ -99,11 +100,11 @@ function JobActionsComponent(
         const isBulk = jobsToDelete.length > 1;
         Modal.confirm({
             title: isBulk ?
-                `Delete ${jobsToDelete.length} selected jobs` :
-                `The job ${jobInstance.id} will be deleted`,
+                `删除 ${jobsToDelete.length} 选定项` :
+                `任务 ${jobInstance.id} 将被删除`,
             content: isBulk ?
-                'All related data (annotations) for all selected jobs will be lost. Continue?' :
-                'All related data (annotations) will be lost. Continue?',
+                '所有选定作业的相关数据（注释）都将丢失。继续？' :
+                '所有相关数据（注释）都将丢失。继续？',
             className: 'cvat-modal-confirm-delete-job',
             onOk: () => {
                 setTimeout(() => {
@@ -114,7 +115,7 @@ function JobActionsComponent(
                                 await dispatch(deleteJobAsync(job));
                             }
                         },
-                        (job, idx, total) => `Deleting job #${job.id} (${idx + 1}/${total})`,
+                        (job, idx, total) => `删除任务 #${job.id} (${idx + 1}/${total})`,
                     ));
                 }, 0);
             },
@@ -122,7 +123,8 @@ function JobActionsComponent(
                 type: 'primary',
                 danger: true,
             },
-            okText: isBulk ? 'Delete selected' : 'Delete',
+            okText: isBulk ? '删除已选' : '删除',
+            cancelText: '取消',
         });
     }, [jobInstance, allJobs, selectedIds, dispatch]);
 
@@ -155,7 +157,7 @@ function JobActionsComponent(
             async (job) => {
                 await dispatch(updateJobAsync(job, fields));
             },
-            (job, idx, total) => `Updating job #${job.id} (${idx + 1}/${total})`,
+            (job, idx, total) => `更新任务 #${job.id} (${idx + 1}/${total})`,
         ));
     }, [jobInstance, allJobs, selectedIds, dispatch, stopEditField]);
 

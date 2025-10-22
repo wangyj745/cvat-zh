@@ -221,12 +221,12 @@ export class SliceHandlerImpl implements SliceHandler {
                 this.onMessage([{
                     type: 'text',
                     icon: 'info',
-                    content: 'Set more points within the shape contour, if necessary. Intersect contour at another point to slice',
+                    content: '如有必要，可在形状轮廓内设置更多点。在轮廓的另一点处进行相交以实现切割。',
                 }, {
                     type: 'list',
                     content: [
-                        'Hold <Shift> to enable slip mode',
-                        'Do <Right Click> to cancel the latest point',
+                        '按住<Shift>键以启用滑动模式',
+                        '右键点击以取消最新标记点',
                     ],
                     className: 'cvat-canvas-notification-list-shortcuts',
                 }], 'slice');
@@ -515,7 +515,7 @@ export class SliceHandlerImpl implements SliceHandler {
 
             this.onMessage([{
                 type: 'text',
-                content: 'Getting shape contour',
+                content: '获取形状轮廓',
                 icon: 'loading',
             }], 'force');
 
@@ -549,7 +549,7 @@ export class SliceHandlerImpl implements SliceHandler {
 
             this.onMessage([{
                 type: 'text',
-                content: 'Click a mask or polygon shape you would like to slice',
+                content: '点击您想要切片的掩码或多边形形状',
                 icon: 'info',
             }], 'slice');
 

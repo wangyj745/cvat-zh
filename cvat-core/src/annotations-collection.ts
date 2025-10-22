@@ -162,7 +162,7 @@ export default class Collection {
                 Object.prototype.hasOwnProperty.call(this.objects, object.clientID));
 
         if (!isCollectionConsistent) {
-            throw new ArgumentError('Objects required to be deleted were not found in the collection');
+            throw new ArgumentError('在垃圾回收过程中未找到需要删除的对象');
         }
 
         const removedCollection: (Shape | Tag | Track)[] = [].concat(removed.shapes, removed.tags, removed.tracks)
@@ -281,7 +281,7 @@ export default class Collection {
         const elements = {}; // element_sublabel_id: [element], each sublabel will be merged recursively
 
         if (!Object.values(ShapeType).includes(shapeType)) {
-            throw new ArgumentError(`Got unknown shapeType "${shapeType}"`);
+            throw new ArgumentError(`获取未知形状类型 "${shapeType}"`);
         }
 
         const labelAttributes = labelAttributesAsDict(label);
@@ -290,13 +290,13 @@ export default class Collection {
             const object = objectsForMerge[i];
             if (object.label.id !== label.id) {
                 throw new ArgumentError(
-                    `All object labels are expected to be "${label.name}", but got "${object.label.name}"`,
+                    `所有对象标签均应为 "${label.name}", 但是得到 "${object.label.name}"`,
                 );
             }
 
             if (object.shapeType !== shapeType) {
                 throw new ArgumentError(
-                    `All shapes are expected to be "${shapeType}", but got "${object.shapeType}"`,
+                    `所有形状都应为 "${shapeType}", 但是得到 "${object.shapeType}"`,
                 );
             }
 
@@ -304,7 +304,7 @@ export default class Collection {
             if (object instanceof Shape) {
                 // Frame already saved and it is not outside
                 if (object.frame in keyframes && !keyframes[object.frame].outside) {
-                    throw new ArgumentError('Expected only one visible shape per frame');
+                    throw new ArgumentError('每帧仅显示一个可见形状');
                 }
 
                 keyframes[object.frame] = {
@@ -353,7 +353,7 @@ export default class Collection {
                             continue;
                         }
 
-                        throw new ArgumentError('Expected only one visible shape per frame');
+                        throw new ArgumentError('每帧仅显示一个可见形状');
                     }
 
                     // We do not save an attribute if it has the same value
@@ -386,7 +386,7 @@ export default class Collection {
                 }
             } else {
                 throw new ArgumentError(
-                    'Trying to merge unknown object type. Only shapes and tracks are expected.',
+                    '尝试合并未知对象类型。仅支持形状和轨迹。',
                 );
             }
 
@@ -405,7 +405,7 @@ export default class Collection {
             for (const sublabel of label.structure.sublabels) {
                 if (!(sublabel.id in elements)) {
                     throw new ArgumentError(
-                        `Merged skeleton is absent some of its elements (sublabel id: ${sublabel.id})`,
+                        `合并后的骨架缺少部分元素 (sublabel id: ${sublabel.id})`,
                     );
                 }
 
@@ -415,8 +415,8 @@ export default class Collection {
                     ));
                 } catch (error) {
                     throw new ArgumentError(
-                        `Could not merge some skeleton parts (sublabel id: ${sublabel.id}).
-                        Original error is ${error.toString()}`,
+                        `无法合并某些骨架部件 (sublabel id: ${sublabel.id}).
+                        原始错误 is ${error.toString()}`,
                     );
                 }
             }
@@ -466,13 +466,13 @@ export default class Collection {
             const object = this.objects[state.clientID];
             if (typeof object === 'undefined') {
                 throw new ArgumentError(
-                    'The object is not in collection yet. Call ObjectState.put([state]) before you can merge it',
+                    '该对象尚未加入集合。请在合并前调用 ObjectState.put([state]) 方法。',
                 );
             }
 
             if (state.shapeType === ShapeType.MASK) {
                 throw new ArgumentError(
-                    'Merging for masks is not supported',
+                    '不支持合并掩码',
                 );
             }
             return object;
@@ -480,7 +480,7 @@ export default class Collection {
 
         const { label, shapeType } = objectStates[0];
         if (!(label.id in this.labels)) {
-            throw new ArgumentError(`Unknown label for the task: ${label.id}`);
+            throw new ArgumentError(`任务未知标签: ${label.id}`);
         }
 
         const track = this._mergeInternal(objectsForMerge as (Shape | Track)[], shapeType, label);
@@ -589,7 +589,7 @@ export default class Collection {
 
         const object = this.objects[objectState.clientID] as Track;
         if (typeof object === 'undefined') {
-            throw new ArgumentError('The object has not been saved yet. Call annotations.put([state]) before');
+            throw new ArgumentError('该对象尚未保存。请先调用注解的put([state])方法。');
         }
 
         if (objectState.objectType !== ObjectType.TRACK) return;
@@ -631,7 +631,7 @@ export default class Collection {
             checkObjectType('object state', state, null, { cls: ObjectState, name: 'ObjectState' });
             const object = this.objects[state.clientID];
             if (typeof object === 'undefined') {
-                throw new ArgumentError('The object has not been saved yet. Call annotations.put([state]) before');
+                throw new ArgumentError('该对象尚未保存。请在调用注解前执行注解.put([状态])操作。');
             }
             return object;
         });
@@ -670,10 +670,10 @@ export default class Collection {
         checkObjectType('joined rle mask', points, null, { cls: Array, name: 'Array' });
 
         if (objectStates.some((state, idx) => idx && state.frame !== objectStates[idx - 1].frame)) {
-            throw new ArgumentError('All joined objects must be placed on the same frame');
+            throw new ArgumentError('所有组合对象必须放置在同一帧上');
         }
         if (objectStates.some((state, idx) => idx && state.label.id !== objectStates[idx - 1].label.id)) {
-            throw new ArgumentError('All the objects must have the same label');
+            throw new ArgumentError('所有对象必须具有相同的标签');
         }
 
         const objectsToJoin = objectStates.map((state) => {
@@ -681,11 +681,11 @@ export default class Collection {
 
             const object = this.objects[state.clientID];
             if (typeof object === 'undefined') {
-                throw new ArgumentError('The object has not been saved yet. Call annotations.put([state]) before');
+                throw new ArgumentError('该对象尚未保存。请先调用注解的put([state])方法。');
             }
 
             if (!(object instanceof MaskShape)) {
-                throw new ArgumentError('Only shape masks can be joined');
+                throw new ArgumentError('仅限形状掩码可进行合并');
             }
 
             return object;
@@ -767,7 +767,7 @@ export default class Collection {
 
         const slicedObject = this.objects[state.clientID];
         if (!(slicedObject instanceof PolygonShape || slicedObject instanceof MaskShape)) {
-            throw new ArgumentError('Only polygon shape or mask shape can be sliced');
+            throw new ArgumentError('仅支持多边形形状或蒙版形状进行切片');
         }
 
         const { width, height } = this.injection.framesInfo[slicedObject.frame];
@@ -982,7 +982,7 @@ export default class Collection {
             } else if (object instanceof Tag) {
                 objectType = 'tag';
             } else {
-                throw new ScriptingError(`Unexpected object type: "${objectType}"`);
+                throw new ScriptingError(`未知对象类型: "${objectType}"`);
             }
 
             const { name: label } = object.label;
@@ -1034,7 +1034,7 @@ export default class Collection {
         for (const state of objectStates) {
             checkObjectType('object state', state, null, { cls: ObjectState, name: 'ObjectState' });
             if (state.clientID !== null) {
-                throw new ArgumentError('ObjectState.clientID must be null when adding new objects');
+                throw new ArgumentError('ObjectState.clientID 必须为空当添加时');
             }
             checkObjectType('state frame', state.frame, 'integer');
             checkObjectType('state rotation', state.rotation ?? 0, 'number');
@@ -1069,12 +1069,12 @@ export default class Collection {
 
                 if (!Object.values(ShapeType).includes(state.shapeType)) {
                     throw new ArgumentError(
-                        `Object shape must be one of: ${JSON.stringify(Object.values(ShapeType))}`,
+                        `对象形状必须为以下之一: ${JSON.stringify(Object.values(ShapeType))}`,
                     );
                 }
 
                 if (state.shapeType === 'mask' && state.points.length < 6) {
-                    throw new ArgumentError('Could not create empty mask');
+                    throw new ArgumentError('无法创建空掩码');
                 }
 
                 if (state.objectType === 'shape') {
@@ -1156,7 +1156,7 @@ export default class Collection {
                     });
                 } else {
                     throw new ArgumentError(
-                        `Object type must be one of: ${JSON.stringify(Object.values(ObjectType))}`,
+                        `对象类型必须是以下之一：: ${JSON.stringify(Object.values(ObjectType))}`,
                     );
                 }
             }
@@ -1259,7 +1259,7 @@ export default class Collection {
                     distanceMetric = SkeletonShape.distance;
                     break;
                 default:
-                    throw new ArgumentError(`Unknown shape type "${state.shapeType}"`);
+                    throw new ArgumentError(`未知形状类型 "${state.shapeType}"`);
             }
 
             let points = [];

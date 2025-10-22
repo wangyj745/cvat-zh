@@ -245,7 +245,7 @@ export default function ResourceFilterHOC(
                                 type='default'
                                 onClick={() => onPredefinedVisibleChange(!predefinedVisible)}
                             >
-                                Quick filters
+                                快速筛选
                                 { appliedFilter.predefined ?
                                     <FilterFilled /> :
                                     <FilterOutlined />}
@@ -306,7 +306,7 @@ export default function ResourceFilterHOC(
                                             () => onRecentVisibleChange(!recentVisible)
                                         }
                                     >
-                                        Recent
+                                        最近
                                         <DownOutlined />
                                     </Button>
                                 </Popover>
@@ -334,7 +334,7 @@ export default function ResourceFilterHOC(
                                         });
                                     }}
                                 >
-                                    Reset
+                                    重置
                                 </Button>
                                 <Button
                                     className='cvat-apply-filters-button'
@@ -353,23 +353,23 @@ export default function ResourceFilterHOC(
                                         });
                                     }}
                                 >
-                                    Apply
+                                    应用
                                 </Button>
                             </Space>
                         </div>
                     )}
                 >
-                    <Button
+                    {/* <Button
                         disabled={disabled}
                         className='cvat-switch-filters-constructor-button'
                         type='default'
                         onClick={() => onBuilderVisibleChange(!builderVisible)}
                     >
-                        Filter
+                        过滤
                         { appliedFilter.built || appliedFilter.recent ?
                             <FilterFilled /> :
                             <FilterOutlined />}
-                    </Button>
+                    </Button> */}
                 </Popover>
                 <Button
                     className='cvat-clear-filters-button'
@@ -378,7 +378,7 @@ export default function ResourceFilterHOC(
                     type='link'
                     onClick={() => { setAppliedFilter({ ...defaultAppliedFilter }); }}
                 >
-                    Clear filters
+                   清除过滤
                 </Button>
             </div>
         );

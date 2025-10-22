@@ -35,13 +35,13 @@ function ProfilePageComponent(): JSX.Element {
         {
             key: 'profile',
             icon: <UserOutlined />,
-            label: 'Profile',
+            label: '个人资料',
         },
         {
             key: 'security',
             icon: <LockOutlined />,
-            label: 'Security',
-        },
+            label: '安全',
+        }] : []),
     ];
 
     const onMenuClick = useCallback((key: string): void => {
@@ -86,6 +86,11 @@ function ProfilePageComponent(): JSX.Element {
                         opacity: 0.7,
                     } : {}}
                 >
+                    <Row>
+                        <Title level={1}>
+                            {`欢迎, ${user?.username}`}
+                        </Title>
+                    </Row>
                     <Row>
                         <Col span={6}>
                             <Menu

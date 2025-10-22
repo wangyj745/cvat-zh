@@ -67,7 +67,7 @@ if ((self as any).importScripts) {
         } else if (!decoder) {
             postMessage({
                 action: e.data.action,
-                error: 'Worker was not initialized',
+                error: 'Worker 未初始化',
             });
         } else if (e.data.action === WorkerAction.DECODE) {
             decoder.run((e.data.payload as DecodeBody)).then((results) => {

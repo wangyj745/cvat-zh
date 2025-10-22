@@ -76,7 +76,7 @@ class Converter:
             elif self._depth == 16:
                 image = Image.fromarray(pixel_array.astype(np.uint16))
             else:
-                raise Exception("Not supported depth {}".format(self._depth))
+                raise Exception("深度不支持 {}".format(self._depth))
 
             yield image
 

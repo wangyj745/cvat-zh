@@ -41,7 +41,7 @@ const defaultState: SettingsState = {
         textFontSize: 14,
         controlPointsSize: 5,
         textPosition: 'auto',
-        textContent: 'id,source,label,attributes,descriptions,dimensions',
+        textContent: 'id,来源,标签,属性,描述,尺寸',
         toolsBlockerState: {
             algorithmsLocked: false,
             buttonVisible: false,

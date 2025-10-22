@@ -383,7 +383,7 @@ def build_annotations_file_name(
 
 def directory_tree(path, max_depth=None) -> str:
     if not os.path.exists(path):
-        raise Exception(f"No such file or directory: {path}")
+        raise Exception(f"没有这样的文件或目录: {path}")
 
     tree = ""
 

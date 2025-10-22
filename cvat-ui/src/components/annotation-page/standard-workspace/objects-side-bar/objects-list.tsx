@@ -96,7 +96,7 @@ function ObjectListComponent(props: Props): JSX.Element {
                                 {renderZLayer && (
                                     <div className='cvat-objects-sidebar-z-layer-mark'>
                                         <Text strong>
-                                            {`Layer ${zOrder}`}
+                                            {`层 ${zOrder}`}
                                         </Text>
                                     </div>
                                 )}

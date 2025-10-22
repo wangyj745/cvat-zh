@@ -34,17 +34,17 @@ export default function RemoveConfirmComponent(): JSX.Element | null {
     useEffect(() => {
         const newVisible = (!!objectState && !force && objectState.lock) ||
             (objectState?.objectType === ObjectType.TRACK && !force);
-        setTitle(objectState?.lock ? 'Object is locked' : 'Remove object');
-        let descriptionMessage: string | JSX.Element = 'Are you sure you want to remove it?';
+        setTitle(objectState?.lock ? '对象已被锁定' : '移除对象');
+        let descriptionMessage: string | JSX.Element = '您确定要删除它吗?';
 
         if (objectState?.objectType === ObjectType.TRACK && !force) {
             descriptionMessage = (
                 <>
                     <Text>
                         {
-                            `The object you are trying to remove is a track.
-                            If you continue, it removes many drawn objects on different frames.
-                            If you want to hide it only on this frame, use the outside feature instead.
+                            `您试图删除的对象是一条轨迹。
+                            若继续操作，将删除不同帧上绘制的多个对象。
+                            若仅需在此帧隐藏该轨迹，请改用外部功能。
                             ${descriptionMessage}`
                         }
                     </Text>
@@ -66,8 +66,8 @@ export default function RemoveConfirmComponent(): JSX.Element | null {
     return (
         <Modal
             okType='primary'
-            okText='Yes'
-            cancelText='Cancel'
+            okText='是'
+            cancelText='取消'
             title={title}
             open={visible}
             cancelButtonProps={{

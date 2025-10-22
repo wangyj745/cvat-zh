@@ -9,6 +9,11 @@ import React, {
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';        // 引入中文语言包
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+dayjs.extend(relativeTime);        // 启用相对时间插件
+dayjs.locale('zh-cn');             // 设置中文
 import _ from 'lodash';
 import { Row, Col } from 'antd/lib/grid';
 import Form from 'antd/lib/form';
@@ -114,8 +119,8 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
             content: (
                 <div className='cvat-remove-organization-submit'>
                     <Text type='warning'>
-                        To remove the organization,
-                        enter its short name below
+                        要删除该组织，
+                        请在下文输入其简称
                     </Text>
                     <Input
                         onChange={
@@ -135,7 +140,8 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                 disabled: true,
                 danger: true,
             },
-            okText: 'Remove',
+            okText: '移除',
+            cancelText: '取消',
         });
     };
 
@@ -170,7 +176,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                         <Row justify='space-between'>
                             <Col>
                                 <Text>
-                                    <Text className='cvat-title'>{`Organization: ${slug} `}</Text>
+                                    <Text className='cvat-title'>{`组织: ${slug} `}</Text>
                                 </Text>
                             </Col>
                             <Col>
@@ -179,14 +185,14 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                                         items: [
                                             {
                                                 key: MenuActions.SET_WEBHOOKS,
-                                                label: <Link to='/organization/webhooks'>Setup webhooks</Link>,
+                                                label: <Link to='/organization/webhooks'>配置 webhooks</Link>,
                                             },
                                             ...(owner && userID === owner.id ? [{
                                                 type: 'divider' as const,
                                             }, {
                                                 key: MenuActions.REMOVE_ORGANIZATION,
                                                 onClick: onRemove,
-                                                label: 'Remove organization',
+                                                label: '移除组织',
                                             }] : []),
                                         ],
                                         className: 'cvat-organization-actions-menu',
@@ -194,7 +200,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                                     trigger={['click']}
                                 >
                                     <Button size='middle' className='cvat-organization-page-actions-button'>
-                                        <Text className='cvat-text-color'>Actions</Text>
+                                        <Text className='cvat-text-color'>动作</Text>
                                         <MoreOutlined className='cvat-menu-icon' />
                                     </Button>
                                 </Dropdown>
@@ -247,7 +253,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                                             type='primary'
                                             htmlType='submit'
                                         >
-                                            Submit
+                                            提交
                                         </Button>
                                     </Form.Item>
                                 </Form>
@@ -259,7 +265,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                     <div className='cvat-organization-top-bar-contacts'>
                         <div>
                             <PhoneOutlined />
-                            { !contact.phoneNumber ? <Text type='secondary'>Add phone number</Text> : null }
+                            { !contact.phoneNumber ? <Text type='secondary'>电话</Text> : null }
                             <Text
                                 type='secondary'
                                 editable={{
@@ -277,7 +283,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                         </div>
                         <div>
                             <MailOutlined />
-                            { !contact.email ? <Text type='secondary'>Add email</Text> : null }
+                            { !contact.email ? <Text type='secondary'>邮箱</Text> : null }
                             <Text
                                 type='secondary'
                                 editable={{
@@ -295,7 +301,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                         </div>
                         <div>
                             <EnvironmentOutlined />
-                            { !contact.location ? <Text type='secondary'>Add location</Text> : null }
+                            { !contact.location ? <Text type='secondary'>地址</Text> : null }
                             <Text
                                 type='secondary'
                                 editable={{
@@ -311,8 +317,8 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                                 {contact.location}
                             </Text>
                         </div>
-                        <Text type='secondary'>{`Created ${dayjs(createdDate).format('MMMM Do YYYY')}`}</Text>
-                        <Text type='secondary'>{`Updated ${dayjs(updatedDate).fromNow()}`}</Text>
+                        <Text type='secondary'>{`创建 ${dayjs(createdDate).format('YYYY年MM月DD日')}`}</Text>
+                        <Text type='secondary'>{`更新 ${dayjs(updatedDate).fromNow()}`}</Text>
                     </div>
                 </Col>
                 <Col span={12} className='cvat-organization-top-bar-buttons-block'>
@@ -333,19 +339,20 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                                         className: 'cvat-modal-organization-leave-confirm',
                                         content: (
                                             <>
-                                                <Text>Please, confirm leaving the organization</Text>
+                                                <Text>请确认退出组织</Text>
                                                 <Text strong>{` ${organizationInstance.slug}`}</Text>
-                                                <Text>. You will not have access to the organization data anymore</Text>
+                                                <Text>. 您将无法再访问该组织的任何数据。</Text>
                                             </>
                                         ),
-                                        okText: 'Leave',
+                                        okText: '离开',
+                                        cancelText: '取消',
                                         okButtonProps: {
                                             danger: true,
                                         },
                                     });
                                 }}
                             >
-                                Leave organization
+                                离开组织
                             </Button>
                         ) : null}
                         <Button
@@ -354,7 +361,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                             onClick={() => setVisibleInviteModal(true)}
                             icon={<PlusCircleOutlined />}
                         >
-                            Invite members
+                            邀请成员
                         </Button>
                     </Space>
                 </Col>
@@ -368,7 +375,7 @@ function OrganizationTopBar(props: Readonly<Props>): JSX.Element {
                         }}
                         defaultValue={query.search ?? ''}
                         className='cvat-organization-page-search-bar'
-                        placeholder='Search ...'
+                        placeholder='搜索 ...'
                     />
                     <ResourceSelectionInfo selectedCount={selectedCount} onSelectAll={onSelectAll} />
                 </Col>

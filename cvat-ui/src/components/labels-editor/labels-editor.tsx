@@ -161,13 +161,15 @@ export default class LabelsEditor extends React.PureComponent<LabelsEditorProps,
             modal.confirm({
                 className: 'cvat-modal-delete-label',
                 icon: <ExclamationCircleOutlined />,
-                title: `Do you want to delete "${label.name}" label?`,
-                content: 'This action cannot be undone. All annotations associated to the label will be deleted.',
+                title: `是否删除 "${label.name}" 标签?`,
+                content: '此操作无法撤销。与该标签关联的所有注释都将被删除。.',
                 type: 'warning',
                 okButtonProps: { type: 'primary', danger: true },
                 onOk() {
                     deleteLabel();
                 },
+                okText: '确定',
+                cancelText: '取消',
             });
         } else {
             deleteLabel();
@@ -267,7 +269,7 @@ export default class LabelsEditor extends React.PureComponent<LabelsEditorProps,
                     label: (
                         <span>
                             <EditOutlined />
-                            <Text>Raw</Text>
+                            <Text>原始</Text>
                         </span>
                     ),
                     children: <RawViewer key='raw' labels={savedAndUnsavedLabels} onSubmit={this.handleRawSubmit} />,
@@ -276,7 +278,7 @@ export default class LabelsEditor extends React.PureComponent<LabelsEditorProps,
                     label: (
                         <span>
                             <BuildOutlined />
-                            <Text>Constructor</Text>
+                            <Text>构造器</Text>
                         </span>
                     ),
                     children: configuratorContent,
