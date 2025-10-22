@@ -41,8 +41,7 @@ function ProfilePageComponent(): JSX.Element {
             key: 'security',
             icon: <LockOutlined />,
             label: '安全',
-        }] : []),
-    ];
+        }];
 
     const onMenuClick = useCallback((key: string): void => {
         setActiveTab(key);
